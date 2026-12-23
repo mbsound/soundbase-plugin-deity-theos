@@ -1,0 +1,1068 @@
+{
+  "manifestVersion": 1,
+  "id": "deity-theos",
+  "name": "Deity Theos",
+  "version": "0.2.0",
+  "license": "MIT",
+  "platforms": [
+    "darwin-arm64",
+    "darwin-x64"
+  ],
+  "repository": "https://github.com/mbsound/soundbase-plugin-deity-theos",
+  "maintainers": [
+    {
+      "name": "Matt Bell",
+      "email": "matt@mbsound.org"
+    }
+  ],
+  "contract": {
+    "core": "1.6",
+    "modules": {
+      "ChannelMonitoring": "1.3",
+      "PropertyControl": "1.1"
+    }
+  },
+  "runtime": {
+    "type": "node",
+    "entrypoint": "main.js"
+  },
+  "deployment": [
+    "managed"
+  ],
+  "template": {
+    "name": "soundbase-plugin-template",
+    "version": "1.0.22"
+  },
+  "pluginConfigFields": [
+    {
+      "id": "discoveryNote",
+      "type": "static-text",
+      "label": "Deity Theos transmitters and receivers are found and controlled over this computer's Bluetooth. macOS asks once whether SoundBase may use Bluetooth. Each unit is joined to a network of its own, so a unit used here leaves the network it had in Sidus Audio."
+    },
+    {
+      "id": "bluetooth",
+      "type": "checkbox",
+      "label": "Search for units over Bluetooth",
+      "default": true,
+      "help": "Listens for Theos units nearby and lists the ones it hears."
+    },
+    {
+      "id": "takeOver",
+      "type": "checkbox",
+      "label": "Take over units from another network",
+      "default": false,
+      "help": "A unit that belongs to a network made in Sidus Audio is removed from that network when it is connected here. Sidus Audio will then show it as no longer in its network."
+    },
+    {
+      "id": "diagnosticLogging",
+      "type": "checkbox",
+      "label": "Diagnostic log",
+      "default": false,
+      "help": "Writes every frame sent to and received from a unit to the plugin log (Plugins, Deity Theos, Logs). Reconnect the unit after changing this."
+    },
+    {
+      "id": "simulate",
+      "type": "checkbox",
+      "label": "Simulated units (for checking settings and card layouts)",
+      "default": false,
+      "help": "Adds one simulated unit for every supported product, so every card and settings dialog can be looked at with no device. Their values only change when you change them here."
+    },
+    {
+      "id": "refreshIntervalMs",
+      "type": "number",
+      "label": "Level interval",
+      "unit": "ms",
+      "default": 1000,
+      "min": 500,
+      "max": 10000,
+      "step": 100,
+      "help": "How often RF and audio levels are read. Settings and battery are read every fifth time."
+    }
+  ],
+  "deviceConfigFields": [
+    {
+      "id": "address",
+      "manualOnly": true,
+      "type": "textinput",
+      "label": "Unit address",
+      "help": "Only needed when adding a unit by hand: its address as twelve hexadecimal digits (A4:C1:38:00:10:01), as listed for units found over Bluetooth."
+    }
+  ],
+  "stateKeys": [
+    "connection",
+    "deviceName",
+    "channelName",
+    "frequency",
+    "mute",
+    "battery",
+    {
+      "key": "x.deity-theos.firmware",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.deity-theos.address",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.deity-theos.rf",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.af",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.asleep",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.powerText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.gainText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.lowcutText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.usbPower",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.noPair",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.channelOff",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.outputText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.gain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.rfPower",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.lowcut",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.sleep",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.outputMode",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.deity-theos.channelOn",
+      "scope": "channel",
+      "op": "merge"
+    }
+  ],
+  "products": [
+    {
+      "deviceTypeId": "plugin:deity-theos/dbtx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "dbtx",
+        "name": "DBTX",
+        "displayName": "DBTX"
+      },
+      "family": {
+        "id": "deity-theos-tx",
+        "name": "Deity Theos transmitters"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "mute": true,
+        "battery": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isPortable": true,
+        "channelCount": 1
+      },
+      "channelName": {
+        "maxLength": 7,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.asleep",
+            "label": "Sleep",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.asleep",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.powerText",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.lowcutText",
+            "label": "Low Cut",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/dbtx-plus",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "dbtx-plus",
+        "name": "DBTX+",
+        "displayName": "DBTX+"
+      },
+      "family": {
+        "id": "deity-theos-tx",
+        "name": "Deity Theos transmitters"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "mute": true,
+        "battery": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isPortable": true,
+        "channelCount": 1
+      },
+      "channelName": {
+        "maxLength": 7,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.asleep",
+            "label": "Sleep",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.asleep",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.powerText",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.lowcutText",
+            "label": "Low Cut",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/dltx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "dltx",
+        "name": "DLTX",
+        "displayName": "DLTX"
+      },
+      "family": {
+        "id": "deity-theos-tx",
+        "name": "Deity Theos transmitters"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "mute": true,
+        "battery": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isPortable": true,
+        "channelCount": 1
+      },
+      "channelName": {
+        "maxLength": 7,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.asleep",
+            "label": "Sleep",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.asleep",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.powerText",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.lowcutText",
+            "label": "Low Cut",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/dxtx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "dxtx",
+        "name": "DXTX",
+        "displayName": "DXTX"
+      },
+      "family": {
+        "id": "deity-theos-tx",
+        "name": "Deity Theos transmitters"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "mute": true,
+        "battery": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isPortable": true,
+        "channelCount": 1
+      },
+      "channelName": {
+        "maxLength": 7,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.asleep",
+            "label": "Sleep",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.asleep",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.powerText",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.lowcutText",
+            "label": "Low Cut",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/drx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "drx",
+        "name": "DRX",
+        "displayName": "DRX"
+      },
+      "family": {
+        "id": "deity-theos-rx",
+        "name": "Deity Theos receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "frequency": true,
+        "battery": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isPortable": true,
+        "channelCount": 1
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.channelOff",
+            "label": "Off",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "x.deity-theos.channelOff",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.outputText",
+            "label": "Output",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/d2rx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "d2rx",
+        "name": "D2RX",
+        "displayName": "D2RX"
+      },
+      "family": {
+        "id": "deity-theos-rx",
+        "name": "Deity Theos receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "frequency": true,
+        "battery": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isPortable": true,
+        "channelCount": 2
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.channelOff",
+            "label": "Off",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "x.deity-theos.channelOff",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.outputText",
+            "label": "Output",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:deity-theos/d4rx",
+      "manufacturer": {
+        "id": "deity",
+        "name": "Deity"
+      },
+      "model": {
+        "id": "d4rx",
+        "name": "D4RX",
+        "displayName": "D4RX"
+      },
+      "family": {
+        "id": "deity-theos-rx",
+        "name": "Deity Theos receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "frequency": true,
+        "battery": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isPortable": true,
+        "channelCount": 4
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.rf",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 4,
+              "steps": 4
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.deity-theos.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 60
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.channelOff",
+            "label": "Off",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "x.deity-theos.channelOff",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.outputText",
+            "label": "Output",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.gainText",
+            "label": "Gain",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.usbPower",
+            "label": "USB-C",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.deity-theos.usbPower",
+              "equals": true
+            },
+            "region": "footer"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.deity-theos.noPair",
+            "label": "No Pair",
+            "tone": "warning",
+            "visibleWhen": {
+              "bind": "x.deity-theos.noPair",
+              "equals": true
+            },
+            "region": "footer"
+          }
+        ],
+        "device": [
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.deity-theos.firmware",
+            "label": "Firmware",
+            "format": "text"
+          }
+        ]
+      }
+    }
+  ]
+}

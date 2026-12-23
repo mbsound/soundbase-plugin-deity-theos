@@ -1,0 +1,37 @@
+{
+  "name": "soundbase-plugin-deity-theos",
+  "version": "0.2.0",
+  "description": "Deity Theos wireless transmitters and receivers (Bluetooth LE) as SoundBase devices.",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test __tests__/*.test.js",
+    "doctor": "node scripts/doctor.mjs",
+    "manifest": "node scripts/validate-manifest.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "rename": "node scripts/rename.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "pack:release": "node scripts/pack-release.mjs",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "build:ble": "sh scripts/build-ble-helper.sh"
+  },
+  "dependencies": {
+    "@soundbase/plugin-contract": "^0.15.0",
+    "@soundbase/plugin-shell": "^0.15.0"
+  },
+  "soundbase": {
+    "template": {
+      "name": "soundbase-plugin-template",
+      "version": "1.0.22"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mbsound/soundbase-plugin-deity-theos.git"
+  }
+}
