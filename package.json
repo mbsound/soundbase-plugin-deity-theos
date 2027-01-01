@@ -1,6 +1,6 @@
 {
   "name": "soundbase-plugin-deity-theos",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Deity Theos wireless transmitters and receivers (Bluetooth LE) as SoundBase devices.",
   "license": "MIT",
   "type": "module",

@@ -4,7 +4,10 @@
 export const PLUGIN_ID = 'deity-theos';
 export const key = (name) => `x.${PLUGIN_ID}.${name}`;
 
-export const MANUFACTURER = { id: 'deity', name: 'Deity' };
+export const MANUFACTURER = {
+  id: 'deity', name: 'Deity',
+  logo: { light: 'logos/deity-light.png', dark: 'logos/deity-dark.png' },
+};
 export const TX_FAMILY = { id: 'deity-theos-tx', name: 'Deity Theos transmitters' };
 export const RX_FAMILY = { id: 'deity-theos-rx', name: 'Deity Theos receivers' };
 

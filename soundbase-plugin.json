@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "deity-theos",
   "name": "Deity Theos",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "platforms": [
     "darwin-arm64",
@@ -191,7 +191,11 @@
       "deviceTypeId": "plugin:deity-theos/dbtx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "dbtx",
@@ -324,7 +328,11 @@
       "deviceTypeId": "plugin:deity-theos/dbtx-plus",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "dbtx-plus",
@@ -457,7 +465,11 @@
       "deviceTypeId": "plugin:deity-theos/dltx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "dltx",
@@ -590,7 +602,11 @@
       "deviceTypeId": "plugin:deity-theos/dxtx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "dxtx",
@@ -723,7 +739,11 @@
       "deviceTypeId": "plugin:deity-theos/drx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "drx",
@@ -838,7 +858,11 @@
       "deviceTypeId": "plugin:deity-theos/d2rx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "d2rx",
@@ -953,7 +977,11 @@
       "deviceTypeId": "plugin:deity-theos/d4rx",
       "manufacturer": {
         "id": "deity",
-        "name": "Deity"
+        "name": "Deity",
+        "logo": {
+          "light": "logos/deity-light.png",
+          "dark": "logos/deity-dark.png"
+        }
       },
       "model": {
         "id": "d4rx",
